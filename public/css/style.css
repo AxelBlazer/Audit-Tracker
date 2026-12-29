@@ -1,0 +1,1825 @@
+/* ============================================================
+   Audit Tracker - stylesheet
+   Palette: soft, desaturated neutrals (never nearer-black/pure-white
+   than necessary) so long sessions don't strain the eyes, with
+   syntax-highlight-style accent hues (blue/cyan/green/yellow/orange/
+   red/purple) carrying distinct meaning for each status rather than
+   sharing one or two tones. The dark theme mirrors the WhatsApp Web
+   dark palette, lifted one step lighter: #101b22 app background,
+   #1d2a33 panels, #26343d raised/header surfaces, with WhatsApp Web's
+   blue #53bdeb as the accent - panels, borders and text stay clearly
+   separated without glare.
+   Type: WhatsApp Web uses the OS system font stack, so both themes use
+   -apple-system / Segoe UI (no webfont download needed) for interface
+   text as well as timestamps, codes and log entries.
+   ============================================================ */
+
+/* Atom One Light. */
+:root {
+  --ink: #21252b;
+  --ink-soft: #2c313a;
+  --ink-line: #3a3f4b;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --field-bg: #ffffff;
+  --border: #e5e5e6;
+  --text: #383a42;
+  --text-muted: #696c77;
+  --text-faint: #a0a1a7;
+
+  --accent: #4078f2;
+  --accent-dark: #2a5ee8;
+  --accent-text: #4078f2;
+  --accent-soft: #e8edfd;
+  --on-accent: #ffffff;
+
+  --success: #2b8a3e;
+  --success-soft: #e6f6e9;
+  --success-solid: #50a14f;
+  --warning: #a35a00;
+  --warning-soft: #fdf1df;
+  --warning-solid: #c18401;
+  --danger: #ca3327;
+  --danger-soft: #fbe9e7;
+  --danger-solid: #e45649;
+  --danger-hover: #ca3327;
+  --pending: #9c27b5;
+  --pending-soft: #f6e9f9;
+  --info: #0b7fa8;
+  --info-soft: #e3f3fa;
+  --info-solid: #0184bc;
+
+  /* extra hues used so every status word gets its own colour instead of
+     a handful of statuses sharing success/warning/danger/info */
+  --hue-cyan: #0b84a5;
+  --hue-cyan-soft: #e1f2f6;
+  --hue-purple: #9d3fc9;
+  --hue-purple-soft: #f4e8fa;
+  --hue-teal: #1b8f7a;
+  --hue-teal-soft: #e1f4f0;
+  --hue-orange: #b5620a;
+  --hue-orange-soft: #faecdb;
+  --hue-gray: #696c77;
+  --hue-gray-soft: #eef0f2;
+
+  /* sidebar + header surfaces */
+  --side-bg: #fafafa;
+  --side-border: #e5e5e6;
+  --side-text: #4d505c;
+  --side-strong: #21252b;
+  --side-muted: #a0a1a7;
+  --side-hover: #eeeeef;
+  --side-active-bg: #e8edfd;
+  --side-active-text: #4078f2;
+  --topbar-bg: #ffffff;
+  --hero-bg: #282c34;
+
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --shadow-xs: 0 1px 2px rgba(40, 44, 52, 0.05);
+  --shadow-sm: 0 1px 3px rgba(40, 44, 52, 0.1), 0 1px 2px rgba(40, 44, 52, 0.06);
+  --shadow-md: 0 4px 8px -2px rgba(40, 44, 52, 0.1), 0 2px 4px -2px rgba(40, 44, 52, 0.06);
+  --shadow-lg: 0 12px 16px -4px rgba(40, 44, 52, 0.08), 0 4px 6px -2px rgba(40, 44, 52, 0.03);
+  --press-scale: 0.97;
+
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23696c77' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --row-hover: rgba(64, 120, 242, 0.05);
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- Dark theme: WhatsApp Web dark palette, lifted ----------
+   Surfaces (darkest first): #101b22 app background, #1d2a33 panels /
+   sidebar, #26343d raised surfaces (topbar, compose, modals), #2e3d47
+   inputs and hover states. Borders #2c3a44, dividers #3a4952. Text:
+   #e9edef primary, #8696a0 secondary, #667781 tertiary. Accent is the
+   WhatsApp Web blue #53bdeb (used for buttons, active nav and links).
+   Status colours are lifted pastels of the same hues so pills stay
+   readable on the dark surfaces. ---------- */
+:root[data-theme="dark"] {
+  --ink: #101b22;         /* app background (darkest) */
+  --ink-soft: #33434e;    /* hover / pressed surface */
+  --ink-line: #3a4952;    /* divider tone */
+  --bg: #131f27;
+  --surface: #1d2a33;     /* panels, cards, buttons */
+  --surface-raised: #26343d; /* topbar, modals, toasts */
+  --field-bg: #2e3d47;    /* inputs sit above the panel surface */
+  --border: #2c3a44;
+  --text: #e9edef;
+  --text-muted: #8696a0;
+  --text-faint: #667781;
+
+  --accent: #53bdeb;      /* WhatsApp Web blue */
+  --accent-dark: #2b9fe0;
+  --accent-text: #53bdeb;
+  --accent-soft: rgba(83, 189, 235, 0.22);
+
+  /* Status softs are deliberately stronger (0.22-0.32 alpha) than the
+     raw tints - lower values wash the pills out to near-invisible on
+     the dark surfaces. */
+  --success: #5cd68f;     /* green, lifted for text contrast */
+  --success-soft: rgba(92, 214, 143, 0.25);
+  --warning: #f2d174;     /* yellow, lifted */
+  --warning-soft: rgba(242, 209, 116, 0.26);
+  --danger: #f28077;      /* red, lifted for text contrast */
+  --danger-soft: rgba(239, 91, 91, 0.32);
+  --danger-hover: #ef5b5b;
+  --pending: #cf9bde;     /* purple, lifted */
+  --pending-soft: rgba(207, 155, 222, 0.30);
+  --info: #53bdeb;        /* blue */
+  --info-soft: rgba(83, 189, 235, 0.30);
+
+  --hue-cyan: #53bdeb;
+  --hue-cyan-soft: rgba(83, 189, 235, 0.30);
+  --hue-purple: #cf9bde;
+  --hue-purple-soft: rgba(207, 155, 222, 0.30);
+  --hue-teal: #55ccb9;
+  --hue-teal-soft: rgba(85, 204, 185, 0.30);
+  --hue-orange: #f5a974;
+  --hue-orange-soft: rgba(245, 169, 116, 0.30);
+  --hue-gray: #8696a0;
+  --hue-gray-soft: rgba(134, 150, 160, 0.30);
+
+  --side-bg: #1d2a33;     /* sidebar / chat list surface */
+  --side-border: #2c3a44;
+  --side-text: #aebac1;
+  --side-strong: #e9edef;
+  --side-muted: #667781;
+  --side-hover: #26343d;
+  --side-active-bg: rgba(83, 189, 235, 0.18);
+  --side-active-text: #53bdeb;
+  --topbar-bg: #26343d;   /* WhatsApp header surface */
+  --hero-bg: #101b22;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.40);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.50);
+
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238696a0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --row-hover: rgba(38, 52, 61, 0.65);
+}
+:root[data-theme="dark"] .error-banner { border-color: rgba(239, 91, 91, 0.55); }
+:root[data-theme="dark"] .modal-backdrop { background: rgba(16, 27, 34, 0.75); }
+:root[data-theme="dark"] .toast { background: var(--surface-raised); border: 1px solid var(--border); color: var(--text); }
+:root[data-theme="dark"] ::selection { background: rgba(83, 189, 235, 0.45); color: #ffffff; }
+:root[data-theme="dark"] * { scrollbar-color: #3a4952 transparent; }
+:root[data-theme="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+:root[data-theme="dark"] ::-webkit-scrollbar-track { background: transparent; }
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3a4952; border-radius: 8px; border: 2px solid #1d2a33; }
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #45565f; }
+/* The blue accent is bright enough that primary buttons read best with
+   dark (app background) text on it, and focus rings use the accent-soft
+   instead of the deep blue shadow that was tuned for the light theme. */
+:root[data-theme="dark"] .btn-primary { color: #101b22; }
+:root[data-theme="dark"] .btn-primary:hover { color: #101b22; }
+:root[data-theme="dark"] .field input:focus,
+:root[data-theme="dark"] .field select:focus,
+:root[data-theme="dark"] .field textarea:focus,
+:root[data-theme="dark"] select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* Applied to <html> for ~300ms by the theme toggle (see app.js) so every
+   color-bearing element animates together on switch, instead of leaving
+   this transition on permanently (which would fight with hover/press
+   transitions elsewhere). */
+.theme-switching, .theme-switching * {
+  transition: background-color 0.32s ease, border-color 0.32s ease,
+              color 0.32s ease, box-shadow 0.32s ease, fill 0.32s ease,
+              stroke 0.32s ease !important;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+::selection { background: var(--accent-soft); }
+
+/* ---------- Login screen ---------- */
+
+/* Login page: a flex column so the grid fills the viewport and, on
+   small screens (where the hero is hidden), the credit footer can pin
+   to the very bottom. On desktop the credit is part of the hero panel
+   itself (pinned at its bottom), and .login-foot stays hidden. */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.login-foot {
+  display: none;
+  flex-shrink: 0;
+  padding: 14px 20px 16px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+.login-screen {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 860px) {
+  .login-screen { grid-template-columns: 1fr; }
+  .login-hero { display: none; }
+  .login-foot { display: block; }
+}
+
+@media (max-width: 480px) {
+  .login-panel { padding: 24px 18px; }
+  .login-card .sub { margin-bottom: 20px; }
+}
+
+.login-hero {
+  background: var(--hero-bg);
+  color: #cdd5e0;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.14) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.35;
+  mask-image: radial-gradient(circle at 30% 30%, black, transparent 70%);
+}
+
+.login-hero .mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: #eef1f5;
+}
+.login-hero .mark .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #53bdeb;
+  box-shadow: 0 0 0 4px rgba(83, 189, 235, 0.18);
+}
+
+.login-hero h1 {
+  position: relative;
+  font-size: 34px;
+  line-height: 1.25;
+  font-weight: 600;
+  max-width: 460px;
+  color: #f5f7fa;
+  margin: 0 0 14px;
+}
+
+.login-hero p {
+  position: relative;
+  max-width: 420px;
+  color: #9aa5b5;
+  font-size: 15px;
+}
+
+.login-hero .foot {
+  position: relative;
+  font-size: 12.5px;
+  color: #6b7688;
+  font-family: var(--font-mono);
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-card h2 {
+  font-size: 21px;
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.login-card .sub {
+  color: var(--text-muted);
+  font-size: 13.5px;
+  margin: 0 0 28px;
+}
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+/* Base styling for every text-like input in the app, applied before the
+   more specific .field/.panel-toolbar rules below (which only add sizing
+   on top of this). Without this, any input outside those wrappers - like
+   the plain toolbar search/date boxes - fell back to the browser's
+   default white background even in dark mode, since only <select> had a
+   themed background before. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea {
+  background-color: var(--field-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+}
+input::placeholder, textarea::placeholder { color: var(--text-faint); }
+
+/* The native date-picker calendar icon is drawn dark/black regardless of
+   theme, so it disappears against a dark input - invert it in dark mode
+   so it stays visible. */
+:root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  background-color: var(--field-bg);
+  color: var(--text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: #9cb9ff;
+  box-shadow: 0 0 0 4px rgba(70, 95, 255, 0.12);
+}
+.field textarea { resize: vertical; min-height: 70px; }
+
+/* ---------- Themed dropdowns ----------
+   Native <select> boxes styled to match the app rather than the OS
+   default: rounded, themed background/border, and a custom chevron that
+   swaps color with the theme (see --select-arrow). Applies everywhere a
+   plain <select> is used (filters, forms, status pickers). */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  display: inline-block;
+  background-color: var(--field-bg);
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+select:hover { border-color: var(--text-faint); }
+select:focus {
+  outline: none;
+  border-color: #9cb9ff;
+  box-shadow: 0 0 0 4px rgba(70, 95, 255, 0.12);
+}
+select::-ms-expand { display: none; }
+
+/* Text inputs paired with a <datalist> (bank name, report type, PO audit
+   type - free-text combo boxes where you can still type a custom value)
+   get the same dropdown-arrow treatment as themed <select>s, so they
+   read as "pick from a list" the same way financial year does. Placed
+   after .field input so its background-image/padding-right win despite
+   equal selector specificity. */
+input[list] {
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 30px !important;
+  cursor: text;
+}
+input[list]::-webkit-calendar-picker-indicator { display: none !important; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: background 0.15s ease, border-color 0.15s ease,
+              transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+  will-change: transform;
+}
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { background: var(--accent-dark); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-primary:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+.btn-block { width: 100%; }
+.btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); box-shadow: var(--shadow-xs); }
+.btn-ghost:hover { background: var(--bg); border-color: var(--text-faint); color: var(--text); }
+.btn-ghost:active { transform: scale(var(--press-scale)); }
+.btn-danger { background: var(--danger-solid); color: var(--on-accent); box-shadow: var(--shadow-sm); }
+.btn-danger:hover { background: var(--danger-hover); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-danger:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+.btn-sm { padding: 6px 11px; font-size: 12.5px; }
+.btn:active { transform: scale(var(--press-scale)); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
+
+/* Colorful toolbar-action variants - soft, theme-tinted background with
+   a colored label at rest, filling solid on hover. Each --info/--warning/
+   --success/--danger pair is already redefined for dark theme (see
+   :root[data-theme="dark"] above), so these repaint automatically with
+   the theme instead of needing separate dark-mode rules here. */
+.btn-info { background: var(--info-soft); color: var(--info); border-color: transparent; box-shadow: var(--shadow-xs); }
+.btn-info:hover { background: var(--info-solid); color: var(--on-accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-info:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+.btn-warning { background: var(--warning-soft); color: var(--warning); border-color: transparent; box-shadow: var(--shadow-xs); }
+.btn-warning:hover { background: var(--warning-solid); color: var(--on-accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-warning:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+.btn-success { background: var(--success-soft); color: var(--success); border-color: transparent; box-shadow: var(--shadow-xs); }
+.btn-success:hover { background: var(--success-solid); color: var(--on-accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-success:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+.btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: transparent; box-shadow: var(--shadow-xs); }
+.btn-danger-soft:hover { background: var(--danger-solid); color: var(--on-accent); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.btn-danger-soft:active { transform: scale(var(--press-scale)); box-shadow: var(--shadow-xs); }
+
+/* Icon-only / nav-style controls get a plain circular press instead of
+   the pill-button treatment above. */
+.icon-btn, .modal-close {
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease, background 0.15s ease;
+  border-radius: var(--radius-full);
+}
+.icon-btn:active, .modal-close:active { transform: scale(0.88); }
+
+.error-banner {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f3caca;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-banner.show { display: block; }
+
+.hint-box {
+  margin-top: 22px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+}
+
+/* ---------- App shell ---------- */
+
+/* The shell is pinned to exactly one viewport height and never scrolls
+   itself - only .content (the area under the fixed topbar) scrolls. That
+   way the sidebar and topbar stay put, and any page's content - however
+   long - fits the available screen space instead of stretching the whole
+   document and producing a second, outer scrollbar. */
+html, body { overflow: hidden; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 234px 1fr;
+  height: 100vh;
+}
+
+.sidebar {
+  background: var(--side-bg);
+  border-right: 1px solid var(--side-border);
+  color: var(--side-text);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 22px;
+  color: var(--side-strong);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.sidebar .brand:hover { opacity: 0.82; }
+.sidebar .brand:active { transform: scale(0.98); }
+.sidebar .brand .dot {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--accent);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  position: relative;
+}
+.sidebar .brand .dot::after {
+  content: "";
+  position: absolute; inset: 8px;
+  border: 2px solid #fff; border-radius: 4px;
+  border-top-color: transparent; border-right-color: transparent;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+
+.sidebar nav { flex: 1; overflow-y: auto; }
+
+.nav-section-label {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--side-muted);
+  padding: 4px 12px 10px;
+  font-weight: 500;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--side-text);
+  cursor: pointer;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.nav-item:hover { background: var(--side-hover); color: var(--side-strong); }
+.nav-item:active { transform: scale(0.98); }
+.nav-item.active {
+  background: var(--side-active-bg);
+  color: var(--side-active-text);
+}
+.nav-item .icon { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nav-item .icon svg { width: 20px; height: 20px; }
+.nav-item .badge-count {
+  margin-left: auto;
+  background: var(--pending-soft);
+  color: var(--pending);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.sidebar .sidebar-foot {
+  border-top: 1px solid var(--side-border);
+  padding-top: 14px;
+  margin-top: 8px;
+}
+.sidebar .who {
+  padding: 4px 8px 12px;
+}
+.sidebar .who .name { color: var(--side-strong); font-size: 14px; font-weight: 600; }
+.sidebar .who .role {
+  font-size: 12px;
+  color: var(--side-muted);
+  text-transform: capitalize;
+}
+.sidebar .logout-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--side-text);
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+}
+.sidebar .logout-btn:hover { background: var(--side-hover); color: var(--side-strong); }
+.sidebar .logout-btn:active { transform: scale(0.97); }
+
+/* ---------- Theme toggle switch ---------- */
+.theme-switch-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 8px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--side-text);
+}
+/* Small credit line pinned under the theme toggle - lives in the sidebar
+   footer (dashboard.html), so it's part of the persistent app shell and
+   shows on every page without needing to touch each page's own render
+   function; the login page gets its own copy in the hero panel. */
+.app-credit {
+  margin-top: 10px;
+  padding: 10px 8px 0;
+  border-top: 1px solid var(--side-border);
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: var(--side-muted);
+  text-align: center;
+}
+/* Hero variant: sits at the bottom of the dark login panel (the hero is
+   justify-content:space-between, so this last child pins to its bottom). */
+.app-credit-hero { border-top-color: rgba(255, 255, 255, 0.14); color: #9aa3b5; margin-top: 18px; }
+.theme-switch {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background: #d0d5dd;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+  box-shadow: inset 0 1px 2px rgba(16, 24, 40, 0.12);
+}
+.theme-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-switch .thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23f79009' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E") center / 13px no-repeat;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.25);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+}
+.theme-switch:active .thumb { transform: scale(0.9); }
+:root[data-theme="dark"] .theme-switch { background: var(--accent); }
+:root[data-theme="dark"] .theme-switch .thumb {
+  transform: translateX(22px);
+  background: #1d2a33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='%23e9edef' stroke='%23e9edef' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+:root[data-theme="dark"] .theme-switch:active .thumb { transform: translateX(22px) scale(0.9); }
+
+/* Round icon toggle in the top bar (TailAdmin puts its mode switch in the
+   header as a bordered circle that swaps sun / moon). */
+.theme-toggle-round {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, border-color 0.2s ease;
+}
+.theme-toggle-round:hover { background: var(--bg); color: var(--text); }
+.theme-toggle-round:active { transform: scale(0.9); }
+.theme-toggle-round svg { width: 20px; height: 20px; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease; }
+.theme-toggle-round .i-moon { display: none; }
+:root[data-theme="dark"] .theme-toggle-round .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle-round .i-moon { display: block; }
+.theme-switching .theme-toggle-round svg { transform: rotate(360deg); }
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  height: 72px;
+  flex-shrink: 0;
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 5;
+}
+.topbar h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+.topbar .topbar-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.topbar .topbar-right { display: flex; align-items: center; gap: 16px; }
+.topbar .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+/* Hamburger - hidden on desktop, the sidebar is always visible there.
+   From 920px down (see responsive section below) it toggles the drawer. */
+.menu-btn {
+  display: none;
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  align-items: center; justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+}
+.menu-btn:hover { background: var(--bg); color: var(--text); }
+.menu-btn:active { transform: scale(0.9); }
+.menu-btn svg { width: 20px; height: 20px; }
+.nav-backdrop { display: none; }
+
+.content { padding: 24px; flex: 1; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; }
+
+/* ---------- Reusable pieces ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.stat-card[data-goto] { cursor: pointer; }
+.stat-card[data-goto]:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.stat-card[data-goto]:active { transform: translateY(0) scale(0.98); box-shadow: var(--shadow-xs); }
+.stat-card .label {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.stat-card .value {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.stat-card .value.accent { color: var(--accent-text); }
+.stat-card .value.warn { color: var(--warning); }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-xs);
+}
+.panel-head { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.panel-body:first-child, .panel-body:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.panel-head h2 { font-size: 16px; margin: 0; font-weight: 600; }
+.panel-head .sub { font-size: 12px; color: var(--text-muted); }
+.panel-body { padding: 18px; }
+.panel-toolbar {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.panel-toolbar input, .panel-toolbar select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--row-hover); }
+tbody tr { transition: background 0.12s ease; }
+.bank-row { transition: background 0.12s ease, transform 0.08s ease; }
+.bank-row:active { transform: scale(0.997); }
+.mono { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); }
+.row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-transform: capitalize;
+}
+/* Every status word gets its own colour within its own column, rather
+   than several statuses sharing one tone (e.g. "done" and "approved"
+   used to both render green) - see the per-group comments below. Legacy
+   values ('active'/'inactive'/'completed'/'cancelled') are kept mapped
+   in case any already-exported report or cached page still references
+   them, even though the app itself no longer writes them. */
+
+/* Report workflow (reports.status): draft -> submitted -> checked ->
+   approved/rejected -> closed. Six distinct colours end to end. */
+.pill-draft { background: var(--hue-gray-soft); color: var(--hue-gray); }
+.pill-submitted { background: var(--info-soft); color: var(--info); }
+.pill-checked { background: var(--hue-cyan-soft); color: var(--hue-cyan); }
+.pill-approved, .pill-active { background: var(--success-soft); color: var(--success); }
+.pill-rejected, .pill-inactive, .pill-cancelled { background: var(--danger-soft); color: var(--danger); }
+.pill-closed, .pill-completed { background: var(--hue-purple-soft); color: var(--hue-purple); }
+
+/* Bank Audit status (banks.status): not scheduled -> schedule -> ongoing
+   -> done. */
+.pill-pending { background: var(--hue-gray-soft); color: var(--hue-gray); }
+.pill-schedule { background: var(--hue-orange-soft); color: var(--hue-orange); }
+.pill-ongoing { background: var(--accent-soft); color: var(--accent-text); }
+.pill-done { background: var(--success-soft); color: var(--success); }
+
+/* Report status (derived from a bank's own reports, see reportStatusPill) -
+   its own gray/cyan/teal set so it never looks like a duplicate of the
+   Audit status pill sitting right next to it, even though both use an
+   "ongoing"/"done"-shaped vocabulary. */
+.pill-report-not_scheduled { background: var(--hue-gray-soft); color: var(--hue-gray); }
+.pill-report-ongoing { background: var(--hue-cyan-soft); color: var(--hue-cyan); }
+.pill-report-done { background: var(--hue-teal-soft); color: var(--hue-teal); }
+
+/* Purchase order status (purchase_orders.status) - own pill-po-* prefix,
+   see poStatusPill(), so these never collide with the bank/report/
+   delete-request pills above even where a word like "pending" repeats. */
+.pill-po-sent { background: var(--accent-soft); color: var(--accent-text); }
+.pill-po-received { background: var(--success-soft); color: var(--success); }
+.pill-po-pending { background: var(--hue-gray-soft); color: var(--hue-gray); }
+.pill-po-in_progress { background: var(--hue-orange-soft); color: var(--hue-orange); }
+
+.pill-role-master { background: var(--ink-soft); color: var(--side-strong); }
+.pill-role-maker { background: var(--info-soft); color: var(--info); }
+.pill-role-checker { background: var(--hue-orange-soft); color: var(--hue-orange); }
+.pill-role-approver { background: var(--success-soft); color: var(--success); }
+
+.empty-state {
+  text-align: center;
+  padding: 46px 20px;
+  color: var(--text-faint);
+}
+.empty-state .glyph { font-size: 26px; margin-bottom: 8px; }
+.empty-state p { margin: 4px 0 0; font-size: 13px; }
+
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(8, 11, 16, 0.6);
+  display: flex; align-items: flex-start; justify-content: center;
+  padding: 6vh 16px;
+  z-index: 50;
+  overflow-y: auto;
+  animation: modalBackdropIn 0.18s ease;
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-lg);
+  animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalBackdropIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalPopIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-wide {
+  max-width: 980px;
+}
+.modal-wide .two-pane {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+/* Bank detail: cap the wide modal to the viewport and scroll only the
+   body, so the right-hand "Recent activity" pane can be pinned (sticky)
+   and stretched to fill the remaining space beside the bank details /
+   reports / purchase orders - no blank area below it while the left
+   side scrolls past. The activity list scrolls inside its own panel. */
+.modal-wide {
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+.modal-wide .modal-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.modal-wide .two-pane > div:last-child {
+  position: sticky;
+  top: 0;
+  height: calc(88vh - 165px);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.modal-wide .two-pane .scroll-panel {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+@media (max-width: 860px) {
+  .modal-wide .two-pane { grid-template-columns: 1fr; }
+  .modal-wide .two-pane > div:last-child {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+  .modal-wide .two-pane .scroll-panel { flex: none; max-height: 340px; }
+}
+
+/* Table panels with pagination (Banks, Reports, Purchase orders) fill
+   whatever vertical space .content has left, so the "Show N per page"
+   bar always sits exactly at the bottom with no leftover gap beneath it
+   - only the rows inside scroll, in their own .table-scroll region. This
+   only affects pages whose panel is the sole child of .content (which
+   is how each of these three pages renders); a page with more than one
+   panel (e.g. Users) is unaffected since none of its panels carry this
+   class. overflow:hidden clips the flat-cornered pagination bar to the
+   panel's own rounded corners, which now works safely since nothing
+   here relies on position:sticky (that would've been clipped too). */
+/* Table panels with pagination (Banks, Reports, Purchase orders) cap at
+   the full height .content has available, so the "Show N per page" bar
+   never sits below a gap of empty page background - but max-height
+   (rather than a flex-grow fill) means a short list, like Report data
+   with only a handful of rows, still shrinks to its natural height
+   instead of stretching the panel (and leaving dead space above the
+   pagination bar) to fill the screen. 100% resolves against .content's
+   own content-box height, which is already exact (.main is a fixed
+   100vh flex column and .content is flex:1 within it) - no hardcoded
+   pixel guessing. Only the rows scroll, in their own .table-scroll
+   region, when a list is long enough to exceed this. overflow:hidden
+   clips the flat-cornered pagination bar to the panel's rounded
+   corners, safe now that nothing here uses position:sticky. */
+.panel-fill {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.panel-fill .panel-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.panel-fill [id$="TableWrap"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+/* Inside a .table-scroll region the header stays pinned to the top while
+   the rows beneath it scroll, so column labels are never lost partway
+   down a long list. */
+.table-scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.table-scroll { flex: 1; min-height: 0; overflow: auto; }
+
+/* Sits below the (possibly scrolling) .table-scroll as a plain, non-
+   scrolling flex item, so it's always visible without needing position:
+   sticky - which previously caused it to render on top of whatever row
+   happened to be at that screen position instead of staying below the
+   last one. */
+.pagination-bar-sticky {
+  flex-shrink: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+@media print {
+  /* Clean paginated output: no scrollbars, no clipped/scrolling sections,
+     no internal "generated by / added by" or IP/URL details, and no
+     timestamp. Printing goes through printReport() in app.js, which
+     prints from a hidden about:blank iframe (no new tab) and adds its
+     own @page margin boxes via an inline <style>: bank name in the
+     top-right corner, page number only in the bottom-middle. The
+     browser's own "Headers and footers" line (date, URL/IP, title) is
+     separate - uncheck it in the print dialog (More settings) so only
+     the bank name + page number above remain. */
+  @page { margin: 20mm 12mm 16mm 12mm; }
+  html, body { overflow: visible !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  /* .modal-backdrop is position:fixed, and .print-area sits inside it.
+     A fixed ancestor causes most browsers to repeat the absolutely-
+     positioned content on every printed page (the classic "duplicate
+     page" bug) - neutralize it to plain flow just for print so
+     .print-area's containing block is the page itself, not the fixed
+     overlay. Its overflow-y:auto is also what printed the grey scrollbar
+     down the right edge - force it off for print. */
+  .modal-backdrop { position: static !important; padding: 0 !important; background: none !important; overflow: visible !important; }
+  .modal, .modal-wide { max-width: none !important; max-height: none !important; width: 100% !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; display: block !important; }
+  .modal-head, .modal-foot { display: none !important; }
+  .modal-body { padding: 0 !important; overflow: visible !important; }
+  .two-pane > div:last-child { position: static !important; height: auto !important; min-height: 0 !important; }
+  .print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px;
+  }
+  /* Scroll regions expand to their full height so nothing is clipped and
+     no scrollbar prints - the on-screen 10-entry activity window shows
+     every entry on paper instead. */
+  .activity-trail-scroll, .scroll-panel {
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  * { scrollbar-width: none !important; }
+  *::-webkit-scrollbar { display: none !important; }
+  .pill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print, .print-hide { display: none !important; }
+  .preview-overlay { display: none !important; }
+}
+.modal-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-head h3 { font-size: 15px; margin: 0; font-weight: 600; }
+.modal-close { background: none; border: none; font-size: 18px; color: var(--text-faint); line-height: 1; }
+.modal-body { padding: 20px; }
+.modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* ---------- Attachment preview overlay (shown in uploaded format) ----------
+   Full-screen viewer that sits above the detail modal (z-index 70, below
+   toasts at 80). Left: the document rendered by its native/format-matched
+   viewer. Right: report details, the role-aware status form and the list
+   of files in this report. */
+.preview-overlay {
+  position: fixed; inset: 0;
+  z-index: 70;
+  background: rgba(8, 11, 16, 0.78);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  animation: modalBackdropIn 0.18s ease;
+}
+:root[data-theme="dark"] .preview-overlay { background: rgba(8, 14, 18, 0.86); }
+.preview-shell {
+  width: min(1480px, 100%);
+  height: min(940px, 100%);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  animation: modalPopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.preview-topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.preview-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.preview-filebadge {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  text-align: center;
+}
+.preview-title-text { min-width: 0; }
+.preview-filename {
+  font-weight: 600; font-size: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.preview-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.preview-topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+/* Zoom control group (Word / Excel / text / image previews; hidden for PDF,
+   whose built-in viewer supplies its own zoom toolbar). */
+.preview-zoom {
+  display: inline-flex; align-items: stretch;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+.preview-zoom[hidden] { display: none; }
+.preview-zoom-btn, .preview-zoom-level {
+  border: none; background: transparent; color: var(--text);
+  font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.preview-zoom-btn { width: 32px; font-size: 17px; line-height: 1; padding: 0; }
+.preview-zoom-level {
+  min-width: 54px; padding: 0 8px;
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+  font-size: 12.5px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.preview-zoom-btn:hover:not(:disabled), .preview-zoom-level:hover { background: var(--bg); }
+.preview-zoom-btn:active:not(:disabled), .preview-zoom-level:active { background: var(--accent-soft); }
+.preview-zoom-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.preview-zoom-btn:focus-visible, .preview-zoom-level:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -2px;
+}
+.preview-body {
+  flex: 1; min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+}
+.preview-main { min-width: 0; min-height: 0; background: #e8ecf0; }
+.preview-stage { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: #e8ecf0; }
+
+/* PDF: browser's built-in viewer */
+.preview-stage-pdf { background: #525659; }
+.preview-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+
+/* Images: shown as-is, scaled to fit and zoomed on top of that fit size.
+   layoutPreviewImage() in app.js sets the rendered width/height (so even a
+   small image can grow past its natural size), and margin auto keeps it
+   centered while it fits while still allowing the stage to scroll from the
+   top-left corner once zoomed larger than the stage. */
+.preview-stage-image {
+  display: flex;
+  overflow: auto; padding: 24px;
+  background: repeating-conic-gradient(#e3e7eb 0% 25%, #eef1f4 0% 50%) 50% / 22px 22px;
+}
+.preview-image-wrap {
+  flex: 0 0 auto;
+  margin: auto;
+  display: flex; align-items: center; justify-content: center;
+}
+.preview-image {
+  display: block;
+  max-width: none; max-height: none;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
+
+/* Plain text / CSV: paper-like text page */
+.preview-stage-text { overflow: auto; padding: 20px; background: #dfe3e8; }
+.preview-text {
+  margin: 0 auto;
+  max-width: 1000px;
+  min-height: 200px;
+  padding: 28px 32px;
+  background: #fff;
+  color: #1f2328;
+  border-radius: 4px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.16);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: calc(13px * var(--pv-zoom, 1)); line-height: 1.55;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+/* DOCX: Word-style paginated document (docx-preview). The zoom sits on the
+   container: width 100% + auto margins keeps the pages centered when zoomed
+   out and grows wider than the stage (scrollable) when zoomed in. */
+.preview-stage-docx { overflow: auto; background: #d7dbe0; }
+.preview-docx {
+  min-height: 100%;
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+  zoom: var(--pv-zoom, 1);
+}
+.preview-docx .docx-wrapper {
+  background: transparent !important;
+  padding: 24px 12px !important;
+  display: flex; flex-direction: column; align-items: center;
+}
+.preview-docx .docx-wrapper > section.docx {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+  margin-bottom: 20px;
+}
+
+/* XLSX: spreadsheet grid with sheet tabs (SheetJS) */
+.preview-stage-xlsx { overflow: hidden; background: #f3f5f7; }
+.preview-xlsx { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.preview-sheet-bar {
+  display: flex; gap: 4px; align-items: flex-end;
+  padding: 8px 12px 0;
+  background: #e9edf1;
+  border-bottom: 1px solid #c9d1d9;
+  overflow-x: auto; flex-shrink: 0;
+}
+.preview-sheet-tab {
+  border: 1px solid #c9d1d9; border-bottom: none;
+  background: #dde3e9; color: #2b3138;
+  padding: 6px 12px; font-size: 12.5px;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer; white-space: nowrap;
+}
+.preview-sheet-tab:hover { background: #eef2f5; }
+.preview-sheet-tab.active { background: #fff; color: #1f6f43; font-weight: 600; border-color: #b9c3cc; }
+.preview-sheet-scroll { flex: 1; min-height: 0; overflow: auto; background: #fff; }
+.preview-sheet-empty { padding: 24px; }
+/* Cells keep the workbook's own column widths, fonts, borders and alignment
+   (set per cell from the SheetJS style records); this base is Excel's
+   default look - Calibri 11pt, thin gridlines, bottom-aligned text. */
+.preview-sheet-table {
+  border-collapse: collapse;
+  background: #fff; color: #1f2328;
+  font-family: Calibri, "Segoe UI", var(--font-ui);
+  font-size: 14.7px;
+  zoom: var(--pv-zoom, 1);
+}
+.preview-sheet-table td, .preview-sheet-table th {
+  border: 1px solid #e3e5e8;
+  padding: 1px 4px;
+  vertical-align: bottom;
+  white-space: pre;
+  overflow: hidden;
+}
+.preview-sheet-table .pv-sheet-colhead,
+.preview-sheet-table .pv-sheet-rowhead,
+.preview-sheet-table .pv-sheet-corner {
+  background: #f0f1f3; color: #4b5560;
+  font-family: var(--font-ui);
+  font-size: 12px; font-weight: 600;
+  text-align: center; vertical-align: middle;
+  padding: 2px 4px; height: 20px;
+  white-space: nowrap;
+  position: sticky; z-index: 2;
+}
+.preview-sheet-table .pv-sheet-colhead { top: 0; }
+.preview-sheet-table .pv-sheet-rowhead { left: 0; }
+.preview-sheet-table .pv-sheet-corner { top: 0; left: 0; z-index: 3; }
+.preview-sheet-table td.pv-sheet-col-hidden { padding: 0; border: none; }
+
+.preview-note {
+  background: #fff7e0; color: #6b4e00;
+  border-top: 1px solid #ecd9a4;
+  padding: 8px 14px; font-size: 12px;
+}
+.preview-note-top { border-top: none; border-bottom: 1px solid #ecd9a4; }
+
+/* Rejection message shown to the requester in the delete-requests table */
+.req-note {
+  margin-top: 8px; padding: 8px 10px;
+  background: var(--danger-soft); color: var(--danger);
+  border-radius: 8px; font-size: 12px; line-height: 1.5;
+}
+
+/* Loading / unsupported / error states */
+.preview-loading {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  color: #4b5560; font-size: 13px;
+  background: #eef1f4;
+}
+.preview-spinner {
+  width: 22px; height: 22px;
+  border: 3px solid rgba(70, 80, 95, 0.25);
+  border-top-color: #4078f2;
+  border-radius: 50%;
+  animation: previewSpin 0.8s linear infinite;
+}
+@keyframes previewSpin { to { transform: rotate(360deg); } }
+.preview-stage-unsupported {
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px; overflow: auto;
+  background: var(--bg); color: var(--text);
+}
+.preview-message {
+  max-width: 470px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-align: center;
+}
+.preview-message h3 { margin: 0; font-size: 16px; }
+.preview-message p { margin: 0; }
+.preview-message .btn { margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
+.preview-message-icon {
+  width: 62px; height: 62px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent-text);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.03em;
+}
+.preview-message-icon-error { background: var(--danger-soft); color: var(--danger); font-size: 22px; }
+
+/* Preview side panel */
+.preview-side {
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  overflow-y: auto;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 16px;
+  min-height: 0;
+}
+.preview-side-section { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.preview-side-section:last-child { border-bottom: none; padding-bottom: 0; }
+.preview-side-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.pv-report-title { font-weight: 600; font-size: 14px; line-height: 1.35; margin-bottom: 8px; overflow-wrap: anywhere; }
+.pv-detail-grid { grid-template-columns: 92px minmax(0, 1fr); row-gap: 6px; column-gap: 10px; font-size: 12.5px; }
+.pv-detail-grid dd { overflow-wrap: anywhere; }
+.preview-side .field { margin-bottom: 10px; }
+.preview-side .field label { font-size: 12px; margin-bottom: 4px; }
+.preview-side .field select, .preview-side .field textarea { font-size: 12.5px; padding: 7px 9px; }
+.preview-side .field textarea { min-height: 62px; }
+.preview-side #pvStatusForm .btn { width: 100%; }
+
+.pv-att-list { display: flex; flex-direction: column; gap: 6px; }
+.pv-att-item {
+  display: flex; align-items: flex-start; gap: 9px;
+  width: 100%; text-align: left;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.pv-att-item:hover { background: var(--row-hover); }
+.pv-att-item.active { border-color: var(--accent); background: var(--accent-soft); }
+.pv-att-ext {
+  flex-shrink: 0; min-width: 38px; padding: 4px 5px;
+  border-radius: 5px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--accent-text); font-size: 10px; font-weight: 700; letter-spacing: 0.02em;
+}
+.pv-att-ext-plain { color: var(--text-muted); }
+.pv-att-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pv-att-name { font-size: 12.5px; font-weight: 500; overflow-wrap: anywhere; line-height: 1.3; }
+.pv-att-kind { font-size: 11px; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .preview-overlay { padding: 0; }
+  .preview-shell { width: 100%; height: 100%; border-radius: 0; border: none; }
+  .preview-body { grid-template-columns: 1fr; grid-template-rows: minmax(260px, 52vh) minmax(0, 1fr); }
+  .preview-side { border-left: none; border-top: 1px solid var(--border); }
+  .preview-topbar { padding: 8px 10px; }
+  .preview-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+.toast-stack {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 80;
+}
+.toast {
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  min-width: 220px;
+  border-left: 3px solid var(--accent);
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.success { border-left-color: var(--success); }
+
+.attachment-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.attachment-row:last-child { border-bottom: none; }
+
+.activity-day-group { margin-bottom: 18px; }
+.activity-day-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.activity-day-heading .count {
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+  font-weight: 400;
+  text-transform: none;
+}
+.scroll-panel {
+  max-height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 14px;
+}
+
+/* Full activity trail (bank full report): shows 10 entries by default
+   (~44px each) and scrolls internally only when there are more than 10.
+   In print this expands to show every entry with no scrollbar (see the
+   @media print rules above). */
+.activity-trail-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 14px;
+  scrollbar-gutter: stable;
+}
+
+/* "Print / Save as PDF" button at the top of a full-report page (the
+   footer copy stays too) - hidden in print via .no-print. */
+.print-actions-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+/* Themed file picker (replaces the native browser "Choose File" button):
+   a pill button matching .btn-ghost plus a file-name label, so it reads
+   as part of the form instead of an unstyled browser widget. */
+.file-upload {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+.file-input-hidden { display: none; }
+.file-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent-text);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+.file-upload-btn svg { width: 15px; height: 15px; }
+.file-upload-btn:hover { background: var(--accent-soft); border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.file-upload-btn:active { transform: scale(var(--press-scale)); }
+.file-upload-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.file-upload-name {
+  font-size: 13px;
+  color: var(--text-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.file-upload-name.has-file { color: var(--text); font-weight: 500; }
+
+.file-upload-multiple {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  background: var(--field-bg);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+/* Inner row of the multiple picker: Choose-files button on the left, the
+   drag & drop / "N files selected" hint pushed to the right. */
+.file-upload-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+/* The in-zone action button (Upload) hugs the right edge: next to the
+   hint on wide rows, and right-aligned on its own wrapped line when the
+   row is too narrow for both. */
+.file-upload-row > button[type="submit"] { margin-left: auto; }
+.file-upload-multiple:hover { border-color: var(--text-faint); }
+.file-upload-multiple.file-upload-drag {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.file-upload-hint { white-space: nowrap; }
+.file-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* ~5 rows, then the list scrolls internally so picking a dozen files
+     never stretches the form/modal. */
+  max-height: 196px;
+  overflow-y: auto;
+}
+.file-list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.file-list-item:last-child { border-bottom: none; }
+.file-list-name {
+  flex: 1;
+  min-width: 0;
+  /* Wraps instead of nowrap+ellipsis: a nowrap filename keeps its whole
+     unbreakable line as the min-content width, which used to inflate the
+     whole modal (a flex item that can't shrink below min-content) past
+     narrow viewports. Long names just wrap to a second line now. */
+  overflow-wrap: anywhere;
+}
+.file-list-remove { font-size: 16px; line-height: 1; }
+
+.activity-entry {
+  display: flex; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.activity-entry:last-child { border-bottom: none; }
+.activity-entry .time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-text);
+  width: 66px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.activity-entry .desc { flex: 1; font-size: 13.5px; }
+.activity-entry .entry-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.icon-btn {
+  background: none; border: none; color: var(--text-faint);
+  font-size: 12px; padding: 2px 5px;
+}
+.icon-btn:hover { color: var(--danger); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 10px;
+  font-size: 13.5px;
+}
+.detail-grid dt { color: var(--text-muted); }
+.detail-grid dd { margin: 0; }
+
+.tabs-inline { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+.tab-inline {
+  padding: 9px 14px; font-size: 13px; color: var(--text-muted);
+  border-bottom: 2px solid transparent; cursor: pointer; font-weight: 500;
+}
+.tab-inline.active { color: var(--accent-text); border-color: var(--accent); }
+
+.muted { color: var(--text-muted); }
+.small { font-size: 12px; }
+.spacer { flex: 1; }
+.text-center { text-align: center; }
+
+/* ---------- Responsive layout (tablet & phone) ----------
+   920px: the fixed sidebar becomes an off-canvas drawer, toggled by the
+   hamburger button that appears in the topbar; a dimmed backdrop closes
+   it (wired in app.js init()). Data tables stop squishing and instead
+   scroll horizontally inside their panel, so columns stay readable.
+   The layout height stays a fixed app shell (internal scrolling) on
+   touch devices too - .panel-fill's max-height:100% math keeps working
+   because .main remains a fixed-height flex column. */
+@media (max-width: 920px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 280px;
+    max-width: 84vw;
+    height: 100vh;
+    height: 100dvh;
+    transform: translateX(-102%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 60;
+  }
+  body.sidebar-open .sidebar { transform: translateX(0); box-shadow: var(--shadow-lg); }
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 11, 16, 0.55);
+    z-index: 55;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  body.sidebar-open .nav-backdrop { opacity: 1; pointer-events: auto; }
+  .menu-btn { display: inline-flex; }
+  .main { height: 100vh; height: 100dvh; }
+  .topbar { height: 60px; padding: 0 14px; }
+  .topbar h1 { font-size: 16px; }
+  .content { padding: 14px; }
+  .panel-body { padding: 14px; }
+  .panel-head { padding: 12px 14px; }
+  tbody td, thead th { padding: 9px 10px; }
+  /* Wide data tables scroll sideways in their own panel instead of being
+     crushed: the main list pages (banks/reports/POs/requests/users/logs)
+     keep a minimum table width and their containers scroll the overflow. */
+  .panel-fill table,
+  #usersTableWrap table,
+  #reqTableWrap table,
+  #logsTableWrap table { min-width: 700px; }
+  #usersTableWrap, #reqTableWrap, #logsTableWrap { overflow-x: auto; }
+  .modal-backdrop { padding: 16px 10px; }
+  .modal-body { padding: 16px; }
+  .row-actions .btn-sm { padding: 5px 9px; }
+}
+@media (max-width: 560px) {
+  .topbar .topbar-sub { display: none; }
+  .topbar-right { gap: 10px; }
+  .stat-grid { gap: 10px; margin-bottom: 16px; }
+  .stat-card { padding: 14px 16px; }
+  .stat-card .value { font-size: 24px; }
+  .panel { margin-bottom: 14px; }
+  /* Toolbar inputs (search / filters) stretch to fill narrow screens
+     instead of sitting half empty beside the buttons. */
+  .panel-toolbar input, .panel-toolbar select { flex: 1 1 140px; min-width: 0; }
+  .content { padding: 12px; }
+}
+
+.login-hero .theme-switch-row { color: #d0d5dd; }
+
+/* Native dropdown lists (the popup under any <select>) follow the theme. */
+select option { background: var(--field-bg); color: var(--text); }
+
+/* Bank-list status control for master: looks exactly like the status pill
+   other users see, but opens the normal dropdown to change it in place. */
+.status-pill-select {
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 4px 24px 4px 12px !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.4;
+  background-position: right 8px center;
+  background-size: 9px 5px;
+  box-shadow: none;
+}
+.status-pill-select:hover { filter: brightness(0.97); border-color: transparent; }
+.status-pill-select:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
+/* Bank Audit status - matches .pill-pending/.pill-schedule/.pill-ongoing/.pill-done */
+.status-pill-select.s-pending  { background-color: var(--hue-gray-soft);   color: var(--hue-gray); }
+.status-pill-select.s-schedule { background-color: var(--hue-orange-soft); color: var(--hue-orange); }
+.status-pill-select.s-ongoing  { background-color: var(--accent-soft);     color: var(--accent-text); }
+.status-pill-select.s-done     { background-color: var(--success-soft);    color: var(--success); }
+/* Purchase order status - matches .pill-po-* */
+.status-pill-select.po-s-sent        { background-color: var(--accent-soft);     color: var(--accent-text); }
+.status-pill-select.po-s-received    { background-color: var(--success-soft);    color: var(--success); }
+.status-pill-select.po-s-pending     { background-color: var(--hue-gray-soft);   color: var(--hue-gray); }
+.status-pill-select.po-s-in_progress { background-color: var(--hue-orange-soft); color: var(--hue-orange); }
+
+/* Multi-select "chip" checkboxes (purchase order audit types - a PO can
+   cover more than one audit type at once). The real checkbox is kept for
+   keyboard/click handling but visually hidden - a small custom box drawn
+   with ::before carries the checkmark instead, so nothing clashes with
+   the pill shape the way a raw browser checkbox does. */
+.check-chip-group { display: flex; flex-wrap: wrap; gap: 10px; }
+/* .field label { display:block; margin-bottom:6px; } (above) outranks a
+   plain .check-chip rule on specificity alone, since these chips are
+   <label> elements living inside a .field wrapper - that was silently
+   knocking the chip back to block/inline layout, which is why the
+   checkbox and its text didn't align: a block label plus baseline-
+   aligned inline content, not a centered flex row. Scoping this to
+   .check-chip-group .check-chip (two classes) beats that no matter what
+   order the two rules happen to appear in the file. */
+.check-chip-group .check-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--field-bg);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.check-chip input {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: 0; padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.check-chip::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.check-chip:hover { border-color: var(--accent); color: var(--text); }
+.check-chip:hover::before { border-color: var(--accent); }
+.check-chip:active { transform: scale(0.96); }
+.check-chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.check-chip:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.check-chip:has(input:checked)::before {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.2l3 3 6-6.4'/%3E%3C/svg%3E");
+}

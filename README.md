@@ -1,13 +1,12 @@
-[README.md](https://github.com/user-attachments/files/36954277/README.md)
 # Git Audit Tracker
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js >= 22.5.0](https://img.shields.io/badge/node.js-22.5%2B-brightgreen)](https://nodejs.org/)
-[![GitHub repo](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/AxelBlazer/git-audit-tracker)
+[![GitHub repo](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/your-username/git-audit-tracker)
 
 A self-contained audit-tracking system for cybersecurity/auditors managing multiple banks, audit reports, file attachments, activity logs, and role-based access control.
 
-**Repository:** [https://github.com/AxelBlazer/git-audit-tracker](https://github.com/AxelBlazer/git-audit-tracker)
+**Repository:** [https://github.com/your-username/git-audit-tracker](https://github.com/your-username/git-audit-tracker)
 
 ---
 
@@ -223,4 +222,4 @@ MIT
 
 ---
 
-*Generated for GitHub repository: [AxelBlazer/git-audit-tracker](https://github.com/AxelBlazer/git-audit-tracker)*
+*Generated for GitHub repository: [your-username/git-audit-tracker](https://github.com/your-username/git-audit-tracker)*

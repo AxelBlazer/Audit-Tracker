@@ -1,0 +1,23 @@
+{
+  "name": "audit-tracker",
+  "version": "1.0.0",
+  "description": "Cybersecurity audit tracker - bank audit workflow, reports, attachments, activity log and system audit log with role based access.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node db/init.js",
+    "cert": "node scripts/generate-cert.js",
+    "encrypt-existing": "node scripts/encrypt-existing-uploads.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "multer": "^2.5.0",
+    "selfsigned": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

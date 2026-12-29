@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Audit Tracker — Sign in</title>
+<link rel="stylesheet" href="css/style.css" />
+<script src="js/theme-init.js"></script>
+</head>
+<body class="login-page">
+
+<div class="login-screen">
+  <div class="login-hero">
+    <div class="mark"><span class="dot"></span> AUDIT TRACKER</div>
+    <div>
+      <h1>Bank audit workflow, reports and attachments — one system of record.</h1>
+      <p>Track banks, submit and review audit reports, attach evidence, and keep a full time-stamped log of every action taken across the team.</p>
+    </div>
+    <div class="foot">maker → checker → approver → master · every action logged</div>
+    <div class="theme-switch-row" style="padding-left:0;">
+      <span id="themeLabel">Light theme</span>
+      <button class="theme-switch" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark / light theme">
+        <span class="thumb"></span>
+      </button>
+    </div>
+    <div class="app-credit app-credit-hero">© 2026 Greenies Solution. All rights reserved.</div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      <h2>Sign in</h2>
+      <p class="sub">Use your assigned username and password.</p>
+
+      <div class="error-banner" id="loginError"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" required maxlength="64" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required maxlength="128" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+      </form>
+
+      <div id="totpStep" style="display:none;">
+        <p class="sub" style="margin-top:2px;">Enter the 6-digit code from your authenticator app (or a recovery code).</p>
+        <form id="totpForm">
+          <div class="field">
+            <label for="totpCode">Verification code</label>
+            <input type="text" id="totpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="11" required autofocus />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="totpBtn">Verify</button>
+        </form>
+        <button type="button" class="btn btn-ghost btn-block" id="totpBackBtn" style="margin-top:8px;">Back to sign in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Only shown when the hero is hidden (<=860px) - on desktop the credit
+     lives at the bottom of the hero panel itself. -->
+<footer class="login-foot">© 2026 Greenies Solution. All rights reserved.</footer>
+
+<script src="js/login.js"></script>
+
+</body>
+</html>
+
