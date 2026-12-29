@@ -207,12 +207,7 @@ Natural additions if you want to keep building on this:
 
 - Email/Slack notification to reviewer when a delete request comes in
 - CSV/PDF export of reports or the audit log
-- Two-factor authentication on login
 - Per-bank compliance checklist templates
-
-```bash
-node scripts/reset-2fa.js master
-```
 
 ---
 
